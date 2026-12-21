@@ -136,7 +136,7 @@ dialog p{margin:20px 0}
 .operator{display:block;text-align:center;padding-top:20px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1150px){
  .wrap{width:91%}.header{height:92px}.phone{display:none}.stage{width:99%}
- .hello{right:1%}.spark{right:-2%}.primary{padding:0 25px;min-height:62px;font-size:18px}
+ .hello{right:-2%;padding:.55em .86em}.spark{right:-2%}.primary{padding:0 25px;min-height:62px;font-size:18px}
  .lead{max-width:22em}.hero-cta{gap:20px}.price-link strong{font-size:22px}.calc{padding:30px}
  .modes button{padding-inline:16px}.calc-body,.total,.choice{gap:18px}.total .btn{font-size:16px;padding:0 22px;gap:12px}
  .stepper output{width:99px;font-size:18px}.sum strong{font-size:26px}.foot-top{gap:24px}
@@ -169,7 +169,7 @@ dialog p{margin:20px 0}
  .primary{gap:18px;min-height:56px;font-size:16px;padding:0 19px 0 23px}.primary .ic{width:22px}
  .price-link{text-align:left}.hero-cta{gap:18px}
  .stage{aspect-ratio:1;width:min(93%,394px)}.scene{inset:0 7% 0 9%}.apricot{inset:7% 2% 2% 5%}
- .hello{font-size:18px;right:-1%;top:7%}.spark{right:-3%;bottom:22%}.spark.two{right:4%}.rays{left:3%;width:16%}
+ .hello{font-size:clamp(15px,4.35vw,18px);right:-3%;top:1%}.spark{right:-3%;bottom:22%}.spark.two{right:4%}.rays{left:3%;width:16%}
  #motion{width:44px;height:44px;bottom:2%;right:10%}.trail{left:-5%;width:35%}
  .calc{padding:24px 20px;border-radius:26px}.calc-top{align-items:stretch;gap:18px}.calc-top h2{font-size:clamp(23px,6.45vw,32px);text-align:center}
  .modes{justify-content:space-between;padding:4px;gap:0}.modes button{font-size:clamp(12.5px,3.35vw,15px);padding:0 8px;min-height:44px;flex:auto;line-height:1.2}
@@ -193,6 +193,9 @@ dialog p{margin:20px 0}
  .wrap{width:calc(100% - 30px)}.hero{padding-top:16px;gap:20px}.header{height:70px}.brand{font-size:23px}.actions{gap:8px}
  .account{width:44px;padding:0}.account span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lead{font-size:15px}
  .primary{padding:0 14px;gap:9px;font-size:15px}.price-link strong{font-size:18px}.price-link{font-size:12px}.hero-cta{gap:12px}.calc{padding:22px 14px}.modes button{font-size:12px;padding:0 5px}.channels{padding:25px 16px}.channels .btn{font-size:14px;padding:0 12px}.steps li{grid-template-columns:26% auto}
+}
+@media(min-width:761px) and (max-width:960px){
+ .hello{font-size:clamp(16px,2vw,18px);top:2%}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
