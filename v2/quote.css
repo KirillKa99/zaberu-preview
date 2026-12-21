@@ -1,0 +1,345 @@
+#cost, #checkout {
+  --quote-fill:#f6f6f3;
+  --quote-line:#deded9;
+  --quote-ease:cubic-bezier(.2,.72,.24,1);
+  color:var(--ink);
+  background:var(--paper);
+  text-align:left;
+  line-height:1.4;
+  letter-spacing:-.02em;
+}
+#cost [hidden], #checkout [hidden] {display:none!important}
+#cost {padding-block:clamp(72px,9vw,140px)}
+#cost .quote-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(42px,8vw,130px);
+  align-items:center;
+}
+#cost .quote-intro, #cost .quote-panel, #cost fieldset {min-width:0}
+#cost fieldset {border:0}
+#cost legend {padding:0}
+#cost .quote-sr, #cost .counts input {
+  position:absolute;
+  clip-path:inset(50%);
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  white-space:nowrap;
+}
+#cost #cost-heading {
+  max-width:7.7em;
+  font-size:clamp(44px,5vw,72px);
+  font-weight:600;
+  line-height:1.04;
+  letter-spacing:-.041em;
+  margin-bottom:clamp(28px,3vw,48px);
+}
+#cost .quote-modes label {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(12px,1.3vw,20px);
+  min-height:clamp(70px,6.2vw,90px);
+  padding:12px 0;
+  font-size:clamp(19px,1.7vw,25px);
+  font-weight:510;
+  line-height:1.22;
+  letter-spacing:-.036em;
+  cursor:pointer;
+}
+#cost .quote-modes label+label {border-top:1px solid var(--quote-line)}
+#cost .quote-modes span:last-child {
+  font-size:clamp(16px,1.36vw,20px);
+  font-weight:460;
+  letter-spacing:-.028em;
+  color:var(--muted);
+}
+#cost .quote-modes input {
+  display:grid;
+  place-items:center;
+  appearance:none;
+  margin:0;
+  width:24px;
+  height:24px;
+  border:1.5px solid #878781;
+  border-radius:50%;
+  cursor:pointer;
+  transition:background .16s, border-color .16s;
+}
+#cost .quote-modes input::before {
+  content:"";
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--yellow);
+  transform:scale(0);
+  transition:transform .18s var(--quote-ease);
+}
+#cost .quote-modes input:checked {background:var(--ink);border-color:var(--ink)}
+#cost .quote-modes input:checked::before {transform:scale(1)}
+#cost .quote-modes input:checked~span {font-weight:620;color:var(--ink)}
+#cost .quote-panel {
+  background:var(--quote-fill);
+  border-radius:clamp(24px,2.4vw,32px);
+  padding:clamp(28px,3vw,46px);
+}
+#cost .quote-choice {
+  min-height:clamp(168px,14vw,200px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:18px;
+  text-align:center;
+}
+#cost .quote-step {
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:6px;
+}
+#cost .quote-step button, #checkout .quote-close, #checkout #copy {
+  display:grid;
+  place-items:center;
+  width:clamp(48px,4vw,56px);
+  aspect-ratio:1;
+  background:var(--paper);
+  border-radius:50%;
+  color:var(--ink);
+  transition:transform .16s var(--quote-ease),background .18s,color .18s;
+}
+#cost .quote-step [aria-disabled=true] {color:#9e9e98;cursor:default}
+#cost .quote-step svg, #cost .quote-action svg, #checkout svg {
+  width:23px;
+  height:23px;
+  flex:none;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.9;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+}
+#cost .quote-count {display:grid;gap:4px}
+#cost #bags, #cost legend:not(.quote-sr), #cost #big h3 {
+  font-size:clamp(25px,2.35vw,34px);
+  line-height:1.15;
+  letter-spacing:-.042em;
+  font-weight:590;
+  color:var(--ink);
+}
+#cost #weight {color:var(--muted);font-size:clamp(16px,1.4vw,20px)}
+#cost .quote-pictogram {
+  height:clamp(40px,3.8vw,55px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(4px,.75vw,12px);
+}
+#cost .quote-pictogram svg {
+  width:auto;
+  min-width:0;
+  height:100%;
+  fill:var(--ink);
+  transform:rotate(-8deg);
+  transform-origin:50% 95%;
+}
+#cost .quote-pictogram svg:nth-child(even) {transform:rotate(3deg)}
+#cost .quote-choice p, #checkout #handoff {
+  color:var(--muted);
+  font-size:clamp(15px,1.2vw,17px);
+  line-height:1.45;
+  text-wrap:pretty;
+}
+#cost .quote-choice p a, #cost noscript a, #checkout .quote-operator {
+  color:var(--ink);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.2em;
+}
+#cost .quote-choice p a {white-space:nowrap}
+#cost #sub legend {margin-inline:auto}
+#cost .counts {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:8px;
+  margin-top:20px;
+}
+#cost .counts label {position:relative;cursor:pointer}
+#cost .counts input {top:50%;left:50%}
+#cost .counts span {
+  display:grid;
+  place-items:center;
+  min-height:50px;
+  font-size:19px;
+  font-weight:570;
+  border-radius:14px;
+  background:var(--paper);
+  transition:background .16s,transform .16s var(--quote-ease);
+}
+#cost .counts input:checked+span {background:var(--yellow);font-weight:690}
+#cost #big h3 {max-width:14em;margin-inline:auto;text-wrap:balance}
+#cost #big p {max-width:26em;margin-inline:auto}
+#cost .quote-total {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:6px 12px;
+  margin-block:clamp(18px,2vw,30px) 20px;
+  padding-top:clamp(20px,1.8vw,28px);
+  border-top:1px solid var(--quote-line);
+}
+#cost #unit {font-size:clamp(16px,1.4vw,20px);letter-spacing:-.03em}
+#cost #amount {
+  margin-left:auto;
+  font-size:clamp(34px,3.85vw,56px);
+  font-weight:600;
+  line-height:1.05;
+  letter-spacing:-.052em;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+#cost .quote-action, #checkout .quote-action {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  width:100%;
+  padding:14px 18px;
+  background:var(--ink);
+  color:var(--paper);
+  font-size:clamp(17px,1.38vw,19px);
+  font-weight:560;
+  letter-spacing:-.02em;
+  line-height:1.24;
+  min-height:60px;
+  border-radius:999px;
+  transition:background .2s,transform .18s var(--quote-ease);
+}
+#cost .quote-action svg, #checkout .quote-action svg {transition:transform .2s var(--quote-ease)}
+#checkout {
+  position:fixed;
+  inset:0;
+  margin:auto;
+  border:0;
+  width:min(480px,calc(100% - 24px));
+  max-width:none;
+  max-height:92vh;
+  max-height:92dvh;
+  overflow:auto;
+  overscroll-behavior:contain;
+  border-radius:28px;
+  padding:32px;
+}
+#checkout::backdrop {background:rgb(17 17 15 / .42)}
+#checkout .quote-close, #checkout #copy {width:44px;background:var(--quote-fill)}
+#checkout .quote-close {position:absolute;top:24px;right:24px}
+#checkout h2 {font-size:32px;font-weight:600;line-height:1.12;letter-spacing:-.045em;padding-right:44px}
+#checkout .quote-summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border-block:1px solid var(--quote-line);
+  padding-block:16px;
+  margin-top:24px;
+}
+#checkout #selected {min-width:0;white-space:pre-line;font-size:18px;font-weight:570;letter-spacing:-.025em}
+#checkout #copy {flex:none}
+#checkout #copied:not(:empty) {display:block;margin-top:8px;font-size:15px}
+#checkout #copied[data-result="copied"] {color:#145a43}
+#checkout #copied[data-result="manual"] {color:#9f351e}
+#checkout #handoff {margin:20px 0 24px}
+#checkout .quote-action {min-height:56px;font-size:17px}
+#checkout #bot-links {display:flex;gap:10px;margin-top:10px}
+#checkout #bot-links a {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+  flex:1;
+  min-height:50px;
+  border-radius:999px;
+  background:var(--quote-fill);
+  font-size:16px;
+  font-weight:540;
+  transition:background .18s;
+}
+#checkout #bot-links svg {width:17px;height:17px}
+#checkout .quote-operator {display:grid;place-items:center;min-height:44px;font-size:16px;margin:12px auto -8px;width:fit-content}
+#cost :is(button,input,a):focus-visible, #cost .counts input:focus-visible+span, #checkout :is(button,a):focus-visible {
+  outline:3px solid var(--focus,#1356a5);
+  outline-offset:3px;
+}
+@media(hover:hover) {
+  #cost .quote-modes label:hover input {border-color:var(--ink)}
+  #cost .quote-step button:not([aria-disabled=true]):hover, #checkout .quote-close:hover, #checkout #copy:hover {background:var(--yellow)}
+  #cost .counts label:hover input:not(:checked)+span, #checkout #bot-links a:hover {background:#e8e8e3}
+  #cost .quote-action:hover, #checkout .quote-action:hover {background:#33332f}
+  #cost .quote-action:hover svg {transform:translateX(3px)}
+  #checkout .quote-action:hover svg {transform:translate(2px,-2px)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #cost button:active:not([aria-disabled=true]), #cost .counts label:active span, #checkout :is(button,.quote-action):active {transform:scale(.97)}
+}
+@media(max-width:1050px) {
+  #cost .quote-layout {gap:32px;grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr)}
+  #cost .quote-panel {padding:24px}
+  #cost .quote-total {align-items:center}
+  #cost #amount {font-size:clamp(30px,3.5vw,38px)}
+  #cost .quote-modes label {font-size:18px;gap:10px}
+  #cost .quote-modes input {height:21px;width:21px}
+  #cost .quote-modes span:last-child {font-size:15px}
+  #cost .quote-choice p {font-size:15px}
+}
+@media(max-width:760px) {
+  #cost {padding-block:56px}
+  #cost .quote-layout {grid-template-columns:minmax(0,1fr);gap:10px;max-width:550px}
+  #cost #cost-heading {max-width:none;font-size:clamp(26px,8vw,42px);line-height:1.08;letter-spacing:-.041em;margin-bottom:16px;text-wrap:balance}
+  #cost .quote-modes label {min-height:58px}
+  #cost .quote-panel {padding:22px 20px;border-radius:24px}
+  #cost .quote-choice {min-height:0;gap:13px}
+  #cost .quote-choice p {font-size:14px}
+  #cost .quote-step button {width:46px}
+  #cost .quote-pictogram {height:34px}
+  #cost .counts {gap:6px;margin-top:14px}
+  #cost .counts span {min-height:44px;font-size:17px;border-radius:12px}
+  #cost .quote-total {margin:18px 0 16px;padding-top:16px}
+  #cost #amount {font-size:clamp(30px,8.5vw,40px)}
+  #cost .quote-action {min-height:54px}
+}
+@media(max-width:500px) {
+  #checkout {padding:24px 20px;border-radius:24px}
+  #checkout h2 {font-size:27px}
+  #checkout .quote-close {right:14px;top:16px}
+  #checkout .quote-summary {padding-block:12px;margin-top:18px}
+  #checkout #selected {font-size:16px}
+  #checkout #handoff {margin:16px 0}
+  #checkout .quote-action {font-size:16px;padding-inline:12px;gap:8px}
+}
+@media(max-width:370px) {
+  #cost {padding-block:36px}
+  #cost #cost-heading {margin-bottom:10px}
+  #cost .quote-modes label {min-height:54px;font-size:16px;gap:8px}
+  #cost .quote-modes span:last-child {font-size:14px}
+  #cost .quote-panel {padding:18px 14px}
+  #cost .quote-choice {gap:10px}
+  #cost .quote-count {gap:2px}
+  #cost #bags, #cost legend:not(.quote-sr), #cost #big h3 {font-size:23px}
+  #cost .counts {gap:6px;margin-top:12px}
+  #cost .quote-total {margin:14px 0 12px;padding-top:12px}
+  #cost #unit {font-size:15px}
+  #cost #amount {font-size:28px}
+  #checkout .quote-action {font-size:15px}
+}
+@media(max-height:650px) and (max-width:760px) {
+  #cost {padding-block:26px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #cost *, #cost *::before, #checkout * {transition:none!important;animation:none!important}
+  #cost .quote-action:hover svg, #checkout .quote-action:hover svg {transform:none}
+}
+@media(forced-colors:active) {
+  #cost .quote-modes input {appearance:auto}
+  #cost .counts input:checked+span, #cost button, #checkout :is(button,a) {outline:1px solid ButtonText}
+}
