@@ -111,7 +111,8 @@ details:first-child summary{padding-top:8px}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"";flex:0 0 36px;height:36px;border-radius:50%;background:linear-gradient(var(--ink),var(--ink)) center/15px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) center/2px 15px no-repeat,#ffebcd;transition:transform .22s}
 details[open] summary:after{transform:rotate(45deg);background-color:var(--sun)}
-.answers p{padding:0 50px 24px 0}.answers a{text-decoration:underline}
+.answers p{padding:0 50px 24px 0}.answers a,.note a{text-decoration:underline;text-underline-offset:2px}
+a[href^="tel:"]{white-space:nowrap}
 .channels{padding:50px clamp(32px,4vw,60px);border-radius:34px;background:#ffe4ae;position:relative}
 .channels h2{font-size:clamp(30px,2.8vw,42px)}
 .channels p{margin-top:10px}

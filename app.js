@@ -32,7 +32,17 @@ function render(){
   $('#order span').textContent=mode==='big'?'Уточнить цену':'Оформить заказ';
   const note=$('#note');
   note.hidden=mode==='big';
-  note.textContent=single?(bags===9?'Больше девяти мешков? Уточните стоимость у оператора по номеру +7 977 300-53-97.':'Один мешок — до 5 кг. Если он тяжелее, разделите содержимое на несколько пакетов.'):'В форме заказа доступны варианты от 1 до 3 мешков за вынос. Если мешков больше, уточните условия у оператора.';
+  if(recurring || (single && bags===9)){
+    const phone=document.createElement('a');
+    phone.href='tel:+79773005397';
+    phone.textContent='+7 977 300-53-97';
+    const message=recurring
+      ? 'В форме заказа указано от 1 до 3 мешков за вынос. Если мешков больше, позвоните оператору '
+      : 'Больше девяти мешков? Уточните стоимость у оператора по номеру ';
+    note.replaceChildren(message,phone,'.');
+  }else{
+    note.textContent=single?'Один мешок — до 5 кг. Если он тяжелее, разделите содержимое на несколько пакетов.':'';
+  }
   const title=single?'Разовый вынос':recurring?'Подписка':'Крупный мусор';
   const desc=single?bagName(bags)+', до '+bags*5+' кг':recurring?count+(count===4||count===22?' выноса':' выносов'):'Индивидуальный расчёт';
   $('#selected').textContent=title+' — '+cost+'\n'+desc;
