@@ -66,7 +66,7 @@ if($('.calc')){
   if(isPlan){
    const n=selected(visits), cells=$('#schedules tr[data-visits="'+n+'"]').cells;
    $('#frequency').textContent=cells[1].textContent;
-   $('#days').textContent=n==='4'?'День недели выбираете вы':'От 1 до 3 мешков за визит';
+   $('#days').textContent=n==='4'?'День выноса можно изменить':'От 1 до 3 мешков за визит';
    info=cells[0].textContent+', '+cells[1].textContent+'. '+$('#days').textContent;
    price=cells[2].textContent;
   } else if(isBig) {

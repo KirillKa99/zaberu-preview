@@ -48,9 +48,7 @@
     const big = mode === 'big';
     for (const name of ['once', 'plan', 'big']) find(name).hidden = name !== mode;
     for (const name of ['address', 'visit', 'contacts', 'next']) find(name).hidden = big;
-    find('schedule').textContent = controls.visits.value === '4'
-      ? 'День первого выноса станет днём приезда каждую неделю.'
-      : 'Укажите дату первого выноса.';
+    find('change-day').hidden = controls.visits.value !== '4';
     const selected = (plan ? controls.visits : controls.bags).selectedOptions[0];
     find('summary').textContent = big ? 'Крупный мусор' : selected.textContent;
     find('amount').textContent = big ? 'от 1 000 ₽' : (plan ? 'от ' : '') + rubles.format(selected.dataset.price) + ' ₽';
