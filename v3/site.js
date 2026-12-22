@@ -78,62 +78,41 @@ if($('.calc')){
  more.addEventListener('click',()=>{if(count<rows.length)count++;calculate();if(more.disabled)less.focus({preventScroll:true})});
  calculate(); document.documentElement.classList.add("quote-ready"); window.addEventListener('pageshow',calculate);
 }
-if($('.tiger')){
- const btn=$('.tiger'),movie=btn.querySelector('video'),still=btn.querySelector('img'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
- 
- let wants=!reduced.matches,visible=true,ready=false,useMovie=!!movie.canPlayType('video/webm; codecs="vp9"'),animated;
+if ($('button.tiger')) {
+ const btn=$('button.tiger');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const loop=new Image();
+ loop.className='loop';
+ loop.alt='';
+ loop.draggable=false;
+ loop.hidden=true;
+ btn.append(loop);
  btn.hidden=false;
- function label(){
-  const s=wants?'Остановить анимацию':'Включить анимацию';
-  btn.setAttribute('aria-label',s+' тигрёнка');$('.motion-hint').textContent=s;
+ let wants=!reduced.matches, visible=true, loaded=false, failed=false;
+ function syncMotion(){
+  if (failed) return;
+  const text=wants?'Остановить анимацию':'Включить анимацию';
+  btn.setAttribute('aria-label',text+' тигрёнка');
+  $('.motion-hint').textContent=text;
+  const run=wants && visible && !document.hidden;
+  if (run && !loop.hasAttribute('src')) loop.src='./tiger-loop.webp';
+  loop.hidden=!(run && loaded);
+  btn.querySelector('.still').hidden=!loop.hidden;
  }
- function fallback(){
-  if(!useMovie)return;
-  useMovie=false;movie.pause();btn.classList.remove('moving');
-  movie.removeAttribute('src');movie.load();sync();
+ loop.onload=()=>{loaded=true;syncMotion()};
+ loop.onerror=()=>{
+  failed=true;
+  loop.remove();
+  btn.querySelector('.still').hidden=false;
+  btn.disabled=true;
+  btn.setAttribute('aria-label','Тигрёнок ЗаБеру');
+  $('.motion-hint').textContent='';
+ };
+ btn.addEventListener('click',()=>{wants=!wants;syncMotion()});
+ reduced.addEventListener('change',()=>{wants=!reduced.matches;syncMotion()});
+ document.addEventListener('visibilitychange',syncMotion);
+ if ('IntersectionObserver' in window) {
+  new IntersectionObserver(items=>{visible=items[0].isIntersecting;syncMotion()}).observe(btn);
  }
- function sync(){
-  label();
-  if(!wants||!visible||document.hidden){
-   if(useMovie)movie.pause();
-   else if(animated)animated.hidden=true;
-   if(reduced.matches&&!wants)btn.classList.remove('moving');
-   return;
-  }
-  if(!useMovie){
-   if(!animated){
-    animated=new Image();
-    animated.className='loop';
-    animated.alt='';
-    animated.onload=()=>btn.classList.add('can-fallback');
-    animated.onerror=()=>{animated.remove();animated=null;btn.disabled=true;btn.setAttribute('aria-label','Тигрёнок ЗаБеру');btn.classList.remove('can-fallback')};
-    btn.append( animated );animated.src='./tiger-loop.webp';
-   }
-   animated.hidden=false;return;
-  }
-  if(!movie.getAttribute('src')){movie.muted=true;movie.src='./tiger.webm'}
-  movie.play().catch(e=>{if(e.name!=='AbortError'&&useMovie)fallback()});
- }
- movie.addEventListener('error',fallback);
- function onFrame(){
-  if(!useMovie)return;
-  if(!ready){
-   try{
-    const c=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
-    c.drawImage(movie,0,0,1,1,0,0,1,1);
-    if(c.getImageData(0,0,1,1).data[3]>15){fallback();return}
-    ready=true;
-   }catch{fallback();return}
-  }
-  if(wants)btn.classList.add('moving');
- }
- movie.addEventListener('playing',()=>{
-  if(ready||!movie.requestVideoFrameCallback)onFrame();
-  else movie.requestVideoFrameCallback(onFrame);
- });
- btn.addEventListener('click',()=>{wants=!wants;sync()});
- reduced.addEventListener('change',()=>{wants=!reduced.matches;sync()});
- document.addEventListener('visibilitychange',sync);
- if('IntersectionObserver' in window)new IntersectionObserver(items=>{visible=items[0].isIntersecting;sync()}).observe(btn);
- sync();
+ syncMotion();
 }
