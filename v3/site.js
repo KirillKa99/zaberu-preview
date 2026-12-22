@@ -88,14 +88,14 @@ if ($('button.tiger')) {
  loop.hidden=true;
  btn.append(loop);
  btn.hidden=false;
- let wants=!reduced.matches, visible=true, loaded=false, failed=false;
+ let wants=!reduced.matches, loaded=false, failed=false;
  function syncMotion(){
   if (failed) return;
   const text=wants?'Остановить анимацию':'Включить анимацию';
   btn.setAttribute('aria-label',text+' тигрёнка');
   $('.motion-hint').textContent=text;
-  const run=wants && visible && !document.hidden;
-  if (run && !loop.hasAttribute('src')) loop.src='./tiger-loop.webp';
+  const run=wants;
+  if (run && !loop.hasAttribute('src')) loop.src=matchMedia('(min-width: 711px)').matches?'./tiger-hd.webp':'./tiger-loop.webp';
   loop.hidden=!(run && loaded);
   btn.querySelector('.still').hidden=!loop.hidden;
  }
@@ -110,9 +110,5 @@ if ($('button.tiger')) {
  };
  btn.addEventListener('click',()=>{wants=!wants;syncMotion()});
  reduced.addEventListener('change',()=>{wants=!reduced.matches;syncMotion()});
- document.addEventListener('visibilitychange',syncMotion);
- if ('IntersectionObserver' in window) {
-  new IntersectionObserver(items=>{visible=items[0].isIntersecting;syncMotion()}).observe(btn);
- }
  syncMotion();
 }

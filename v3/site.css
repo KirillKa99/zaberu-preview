@@ -345,3 +345,5 @@ footer{background:var(--black);padding-block:64px 14px}
 .magnify .questions th,.magnify .questions td{font-size:inherit!important}
 .magnify .service,.magnify .stores{text-align:center}
 .magnify .foot a{margin-inline:auto}
+
+.location{color:#99f2a4}
