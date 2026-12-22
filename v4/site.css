@@ -85,7 +85,8 @@ header {background:var(--midnight);color:white;position:relative;z-index:10}
 .home main {overflow:clip}
 .showroom {color:white;background:linear-gradient(180deg,var(--midnight),#102c4c 72%,#142e4b);overflow:hidden}
 .scene {position:relative;display:grid;grid-template-columns:53% 47%;isolation:isolate;min-height:clamp(430px,34.4vw,492px)}
-.scene:before {position:absolute;content:"";z-index:-1;inset:0 calc((100% - 100vw)/2);background:radial-gradient(ellipse 42% 84% at 75% 64%,#5081af99,transparent 90%)}
+.scene:before {position:absolute;content:"";z-index:-1;inset:0 calc((100% - 100vw)/2);background:radial-gradient(ellipse 36% 65% at 76% 65%,#a7d6ff 3%,#78b6eeda 38%,#5188c067 69%,#5188c000 100%)}
+@media(min-width:1340px){.scene:before {background:radial-gradient(ellipse 482px 65% at calc(50% + 348px) 65%,#a7d6ff 3%,#78b6eeda 38%,#5188c067 69%,#5188c000 100%)}}
 .intro {z-index:1;align-self:center;padding:36px 0 46px;min-width:0}
 .location {color:#9bedaa;font-size:16px;display:flex;align-items:center;gap:7px}
 .location .pin {width:18px;height:18px}
@@ -292,7 +293,7 @@ footer {background:#081729;color:white;padding:64px 0 18px}
  .cap .bots .max img,.cap .bots .ic {width:17px;height:17px}
  #navigation {top:62px;right:0}
  .scene {grid-template-columns:52% 48%;min-height:unset}
- .scene:before {background:radial-gradient(ellipse 75% 65% at 85% 70%,#5081afad,transparent 90%)}
+ .scene:before {background:radial-gradient(ellipse 48% 64% at 83% 65%,#a7d6ff 3%,#77b6edd9 37%,#528dca62 67%,#528dca00 100%)}
  .intro {padding:12px 0 28px}
  .location {font-size:14px;width:max-content;max-width:88vw;letter-spacing:-.012em;gap:5px}
  .location .ic {width:16px;height:16px}
