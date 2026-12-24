@@ -200,6 +200,11 @@
     leaving = false;
     submit.disabled = false;
     readChoice();
+    // Apply the gift link only on entry. Keep the saved schedule and allow a later change of tariff.
+    if (location.hash === '#gift') {
+      controls.mode.value = 'plan';
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
     edit();
     showCost();
     updateTime();
