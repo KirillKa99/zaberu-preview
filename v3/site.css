@@ -354,3 +354,54 @@ footer{background:var(--black);padding-block:64px 14px}
 .magnify .service,.magnify .stores{text-align:center}
 .magnify .foot a{margin-inline:auto}
 
+/* The app shares the existing contact row without pushing down the calculator. */
+.cap .app-shortcut .ic{width:20px;height:20px}
+.cap .bots a{flex-shrink:0}
+@media(max-width:1290px){.cap .bots span{display:none}}
+@media(min-width:711px) and (max-width:1170px){
+ .cap .bots a{padding-inline:8px;gap:5px}
+}
+@media(min-width:711px) and (max-width:1100px){
+ .cap{gap:6px;padding-inline:16px 10px}
+ .cap .brand{margin-right:2px}
+ .main-order{padding-inline:13px;gap:6px}
+ .major{gap:12px}
+}
+@media(max-width:710px){
+ .cap .bots{gap:clamp(4px,1.5vw,8px)}
+ .cap .bots a{gap:5px;padding-inline:clamp(5px,calc(10vw - 27px),15px)}
+}
+@media(max-width:379px){.main-order{padding-inline:10px}}
+@media(max-width:359px){
+ .cap .bots a{font-size:13px;gap:4px}
+ .cap .bots .ic,.cap .bots img{width:17px;height:17px}
+}
+
+.app-wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(28px,3vw,44px) 4%;background:var(--blue) url(./icon-lines.svg) right center/560px auto;border-radius:32px}
+.app-info h2{font-size:clamp(32px,3vw,42px)}
+.app-info p{max-width:40ch;margin-top:10px;font-size:clamp(16px,1.3vw,20px);letter-spacing:-.016em;text-wrap:pretty}
+.app-stores{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex-shrink:0}
+.app-stores a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-radius:40px;color:var(--ink);background:var(--butter);font-size:18px;font-weight:700;letter-spacing:-.03em;line-height:1.26}
+.app-stores small{display:block;color:var(--deep);font-size:14px;font-weight:600;letter-spacing:-.015em}
+.app-stores .ic{transition:transform .2s}
+.app-stores a:active{transform:scale(.97)}
+.app-wrap+.faq{border-top:none}
+@media(hover:hover){
+ .app-stores a:hover{background:#fff}
+ .app-stores a:hover .ic{transform:translate(2px,-2px)}
+}
+@media(max-width:1100px){
+ .app-wrap{flex-direction:column;text-align:center;padding-inline:24px}
+ .app-info p{max-width:none;text-wrap:balance}
+ .app-stores{width:min(100%,640px);text-align:left}
+}
+@media(max-width:710px){
+ .app-wrap{padding:24px 18px;gap:20px;border-radius:24px}
+ .app-info h2{font-size:clamp(26px,7.6vw,32px)}
+ .app-stores{grid-template-columns:1fr;max-width:360px;gap:10px}
+ .app-stores a{padding:10px 24px}
+}
+.magnify .app-wrap{flex-direction:column;align-items:stretch}
+.magnify .app-stores{width:100%;max-width:none;grid-template-columns:1fr}
+.magnify .app-stores a{padding-inline:16px;border-radius:24px}
+
